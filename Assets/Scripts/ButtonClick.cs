@@ -5,14 +5,17 @@ public class ButtonClick : MonoBehaviour
 {
 
     public TextMeshProUGUI MoneyText;
+    
     public int counter = 0;
+
+    private PassiveIncome passiveIncomeScript;
 
 
 
 
     public void AddOnClick()
     {
-        counter++;
+        counter = counter + passiveIncomeScript.clickAmt;
         UpdateText();
 
     }
@@ -27,6 +30,10 @@ public class ButtonClick : MonoBehaviour
 
     void Start()
     {
+
+
+        passiveIncomeScript = GetComponent<PassiveIncome>();
+
 
         UpdateText();
 

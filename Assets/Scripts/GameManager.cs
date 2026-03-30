@@ -5,8 +5,7 @@ public class GameManager : MonoBehaviour
 {
 
 
-
-
+   
 
     public List<Upgrade> upgrades = new List<Upgrade>();
 
@@ -47,3 +46,11 @@ public class Upgrade
 }
 
 
+public enum UpgradeState{ Locked, Available, Purchased}
+
+
+
+public enum ResourceType { Coins, Gems }
+
+
+ //struct UpgradeEffect { float, ResourceType }
