@@ -44,9 +44,9 @@ public class ButtonClick : MonoBehaviour
 
     void Update()
     {
-        
 
 
+        UpdateText();
 
 
     }

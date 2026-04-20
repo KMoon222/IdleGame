@@ -3,7 +3,9 @@ using NUnit.Framework;
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Events;
 using static UnityEditor.Experimental.AssetDatabaseExperimental.AssetDatabaseCounters;
+using UnityEngine.UI;
 
 public class PassiveIncome : MonoBehaviour
 {
@@ -71,6 +73,11 @@ public class PassiveIncome : MonoBehaviour
 
         buttonClickScript = GetComponent<ButtonClick>();
 
+        cheatSpeed += MaxPassive1;
+        cheatSpeed += MaxPassive2;
+
+
+
 
         pUpgradeAmt = 0;
         pUpgradeCost = 100;
@@ -92,13 +99,14 @@ public class PassiveIncome : MonoBehaviour
         clickUpgradeCost = 25;
         clickUpgradeAmt = 0;
 
-        UpdateShopText(pSUpgradeAmt);
+        UpdateShopText();
 
         StartCoroutine(Loop());
         StartCoroutine(Loop2());
 
     }
 
+    
 
     IEnumerator Loop()
     {
@@ -156,7 +164,7 @@ public class PassiveIncome : MonoBehaviour
             pUpgradeCost = pUpgradeCostx;
             pAmount = pAmountx;
             pUpgradeAmt = pUpgradeAmtx;
-            UpdateShopText(pSUpgradeAmt);
+            UpdateShopText();
 
         }
         return;
@@ -190,7 +198,7 @@ public class PassiveIncome : MonoBehaviour
                 pSUpgradeCost = pSUpgradeCostx;
                 pSpeed = pSpeedx;
                 pSUpgradeAmt = pSUpgradeAmtx;
-                UpdateShopText(pSUpgradeAmt);
+                UpdateShopText();
 
             }
         }
@@ -205,7 +213,7 @@ public class PassiveIncome : MonoBehaviour
             pSUpgradeCost = pSUpgradeCostx;
             pSpeed = pSpeedx;
             pSUpgradeAmt = pSUpgradeAmtx;
-            UpdateShopText(pSUpgradeAmt);
+            UpdateShopText();
         }
         else if (pSUpgradeAmt == 9)
         {
@@ -241,7 +249,7 @@ public class PassiveIncome : MonoBehaviour
             clickUpgradeCost = clickUpgradeCostx;
             clickAmt = clickAmtx;
             clickUpgradeAmt = clickUpgradeAmtx;
-            UpdateShopText(pSUpgradeAmt);
+            UpdateShopText();
 
             if (clickUpgradeAmtx == 2)
             {
@@ -261,7 +269,7 @@ public class PassiveIncome : MonoBehaviour
     }
 
 
-    public void UpdateShopText(int pSUpgradeAmt)
+    public void UpdateShopText()
     {
         ClickAmt.text = "Click Amount: " + clickAmt;
         PassiveAmt.text = "Passive Amount: " + pAmount;
@@ -289,7 +297,7 @@ public class PassiveIncome : MonoBehaviour
         }
         else
         {
-            UpPassSpeedCost2.text = "Cost: " + pSUpgradeCost;
+            UpPassSpeedCost2.text = "Cost: " + pSUpgradeCost2;
         }
 
 
@@ -340,6 +348,15 @@ public class PassiveIncome : MonoBehaviour
         UnlockPassive2(buttonClickScript.counter);
     }
 
+
+
+    public void Cheat()
+    {
+        buttonClickScript.counter += 1000;
+
+    }
+
+
     void Update()
     {
 
@@ -352,12 +369,6 @@ public class PassiveIncome : MonoBehaviour
                 oneTime = true;
             }
         }
-
-
-
-
-
-
 
 
 
@@ -378,21 +389,21 @@ public class PassiveIncome : MonoBehaviour
         return;
     }
 
-    public void PassiveIncomeUpgrade2(int pUpgradeAmtx, int pUpgradeCostx, int pAmountx, int currentMoneyx)
+    public void PassiveIncomeUpgrade2(int pUpgradeAmtx2, int pUpgradeCostx2, int pAmountx2, int currentMoneyx2)
     {
-        if (currentMoneyx >= pUpgradeCostx)
+        if (currentMoneyx2 >= pUpgradeCostx2)
         {
 
-            currentMoneyx -= pUpgradeCostx;
-            pUpgradeAmtx += 1;
-            pAmountx += 10;
-            pUpgradeCostx = pUpgradeAmtx * 800;
-            buttonClickScript.counter = currentMoneyx;
+            currentMoneyx2 -= pUpgradeCostx2;
+            pUpgradeAmtx2 += 1;
+            pAmountx2 += 10;
+            pUpgradeCostx2 = pUpgradeAmtx2 * 800;
+            buttonClickScript.counter = currentMoneyx2;
             buttonClickScript.UpdateText();
-            pUpgradeCost2 = pUpgradeCostx;
-            pAmount2 = pAmountx;
-            pUpgradeAmt2 = pUpgradeAmtx;
-            UpdateShopText(pSUpgradeAmt2);
+            pUpgradeCost2 = pUpgradeCostx2;
+            pAmount2 = pAmountx2;
+            pUpgradeAmt2 = pUpgradeAmtx2;
+            UpdateShopText();
 
         }
         return;
@@ -412,40 +423,40 @@ public class PassiveIncome : MonoBehaviour
 
     }
 
-    public void PassiveSpeedUpgrade2(int currentMoneyx, float pSpeedx, int pSUpgradeCostx, int pSUpgradeAmtx)
+    public void PassiveSpeedUpgrade2(int currentMoneyx2, float pSpeedx2, int pSUpgradeCostx2, int pSUpgradeAmtx2)
     {
         if (pSUpgradeAmt2 < 9)
         {
 
 
-            if (currentMoneyx >= pSUpgradeCost2)
+            if (currentMoneyx2 >= pSUpgradeCost2)
             {
 
-                currentMoneyx -= pSUpgradeCostx;
-                pSUpgradeAmtx += 1;
-                pSpeedx -= 0.5f;
-                pSUpgradeCostx = pSUpgradeAmtx * 300;
-                buttonClickScript.counter = currentMoneyx;
+                currentMoneyx2 -= pSUpgradeCostx2;
+                pSUpgradeAmtx2 += 1;
+                pSpeedx2 -= 0.5f;
+                pSUpgradeCostx2 = pSUpgradeAmtx2 * 1000;
+                buttonClickScript.counter = currentMoneyx2;
                 buttonClickScript.UpdateText();
-                pSUpgradeCost2 = pSUpgradeCostx;
-                pSpeed2 = pSpeedx;
-                pSUpgradeAmt2 = pSUpgradeAmtx;
-                UpdateShopText(pSUpgradeAmt2);
+                pSUpgradeCost2 = pSUpgradeCostx2;
+                pSpeed2 = pSpeedx2;
+                pSUpgradeAmt2 = pSUpgradeAmtx2;
+                UpdateShopText();
 
             }
         }
         else if (pSUpgradeAmt2 >= 9 && pSUpgradeAmt2 < 13)
         {
-            currentMoneyx -= pSUpgradeCostx;
-            pSUpgradeAmtx += 1;
-            pSpeedx -= 0.1f;
-            pSUpgradeCostx = pSUpgradeAmtx * 75;
-            buttonClickScript.counter = currentMoneyx;
+            currentMoneyx2 -= pSUpgradeCostx2;
+            pSUpgradeAmtx2 += 1;
+            pSpeedx2 -= 0.1f;
+            pSUpgradeCostx2 = pSUpgradeAmtx2 * 75;
+            buttonClickScript.counter = currentMoneyx2;
             buttonClickScript.UpdateText();
-            pSUpgradeCost2 = pSUpgradeCostx;
-            pSpeed2 = pSpeedx;
-            pSUpgradeAmt2 = pSUpgradeAmtx;
-            UpdateShopText(pSUpgradeAmt2);
+            pSUpgradeCost2 = pSUpgradeCostx2;
+            pSpeed2 = pSpeedx2;
+            pSUpgradeAmt2 = pSUpgradeAmtx2;
+            UpdateShopText();
         }
         else if (pSUpgradeAmt2 == 13)
         {
@@ -458,6 +469,21 @@ public class PassiveIncome : MonoBehaviour
 
 
 
+    public delegate void CheatEvent();
+    public event CheatEvent cheatSpeed;
+
+    public void OnCheatButtonClick()
+    {
+        try
+        {
+            cheatSpeed.Invoke();
+        }
+        catch (System.NullReferenceException)
+        {
+            Debug.Log("cheat fx exception");
+        }
+        //Debug.Log("cheatinvoke");
+    }
 
 
     public void PerformPurchase(int cost, ref int currentBalance, out string message)
@@ -476,17 +502,33 @@ public class PassiveIncome : MonoBehaviour
 
 
 
-  
-       // text.text = message;
+    public void MaxPassive1()
+    {
+        pSpeed = 0.1f;
+        pSUpgradeAmt = 9;
+        UpdateShopText();
+
+    }
+
+    public void MaxPassive2()
+    {
+        pSpeed2 = 0.1f;
+        pSUpgradeAmt2 = 13;
+        UpdateShopText();
+
+    }
+
+
+    // text.text = message;
 
 
 
 
-   // PerformPurchase(cost, buttonClickScript.counter, message);
+    // PerformPurchase(cost, buttonClickScript.counter, message);
 
 
 
-   // StartCoroutine(ShowTextRoutine());
+    // StartCoroutine(ShowTextRoutine());
 
 
     private IEnumerator ShowText(TextMeshProUGUI text)
