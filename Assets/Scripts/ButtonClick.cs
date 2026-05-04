@@ -24,8 +24,27 @@ public class ButtonClick : MonoBehaviour
 
     public void UpdateText()
     {
-        MoneyText.text = "$" + counter;
-    }
+
+        if (counter < 1000)
+        {
+            MoneyText.text = "$" + counter;
+        }
+        else if (counter >= 1000 && counter < 1000000)
+        {
+            MoneyText.text = "$" + (counter / 1000f).ToString("F1") + "K";
+        }
+        else if (counter >= 1000000 && counter < 1000000000)
+        {
+            MoneyText.text = "$" + (counter / 1000000f).ToString("F1") + "M";
+        }
+        else
+        {
+            MoneyText.text = "$" + counter;
+        }
+
+
+
+        }
 
 
     void Start()

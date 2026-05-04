@@ -4,7 +4,7 @@ using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Events;
-using static UnityEditor.Experimental.AssetDatabaseExperimental.AssetDatabaseCounters;
+//using static UnityEditor.Experimental.AssetDatabaseExperimental.AssetDatabaseCounters;
 using UnityEngine.UI;
 
 public class PassiveIncome : MonoBehaviour
@@ -353,6 +353,13 @@ public class PassiveIncome : MonoBehaviour
     public void Cheat()
     {
         buttonClickScript.counter += 1000;
+
+    }
+
+
+    public void Cheat2()
+    {
+        buttonClickScript.counter += 100000;
 
     }
 

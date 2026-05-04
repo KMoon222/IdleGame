@@ -113,7 +113,6 @@ public class GameManager : MonoBehaviour
     void Start()
     {
 
-        
     }
 
 
@@ -133,7 +132,10 @@ public class GameManager : MonoBehaviour
 
 
 
-
+    public void QuitGame()
+    {
+        Application.Quit();
+    }
 
 
 
